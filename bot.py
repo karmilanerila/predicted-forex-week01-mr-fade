@@ -6,7 +6,7 @@ pairs with 1.5bp turnover cost: fade the trailing-return z-score, blended
 over 24h and 72h lookbacks. Momentum lost money in every variant tested;
 the fade was positive in all three chronological folds (decaying, so gross
 is capped well below the backtest optimum). Rebalance every 6 hours,
-per-pair cap 35% of equity, gross cap 140%, hard flatten if equity falls
+per-pair cap 45% of equity, gross cap 140%, hard flatten if equity falls
 1.5% from its peak. Legacy positions outside the target set are flattened
 on the first cycle.
 
@@ -29,10 +29,10 @@ from pathlib import Path
 from typing import Any
 
 BASE_URL = os.environ.get("PREDICTED_API_URL", "https://api.predicted.gg").rstrip("/")
-PAIRS = ["EUR-USD", "GBP-USD", "AUD-USD", "USD-CAD", "USD-CHF", "USD-JPY"]
+PAIRS = ["EUR-USD", "GBP-USD", "AUD-USD", "USD-CAD", "USD-CHF"]
 SYMBOLS = [p + ".KRAKEN" for p in PAIRS]
 GROSS_CAP = 1.4
-PAIR_CAP = 0.35
+PAIR_CAP = 0.45
 REBALANCE_SEC = 6 * 3600
 POLL_SEC = 900
 STOP_DRAWDOWN = 0.015

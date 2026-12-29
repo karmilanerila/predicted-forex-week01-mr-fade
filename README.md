@@ -10,7 +10,7 @@ entry-link proof.
 ## Strategy
 
 Mean-reversion fade, chosen by walk-forward testing on 721 hourly Kraken
-bars across six USD pairs (EUR, GBP, AUD, CAD, CHF, JPY) with a
+bars across five USD pairs (EUR, GBP, AUD, CAD, CHF) with a
 1.5bp turnover cost and 6-hour rebalancing:
 
 - Momentum variants all lost money (final equity 0.78-0.99).
@@ -20,7 +20,7 @@ bars across six USD pairs (EUR, GBP, AUD, CAD, CHF, JPY) with a
 - The 72h fade reached 1.042 with 1.03% max drawdown, also positive in
   every fold.
 
-The bot blends the 24h and 72h fade signals, caps each pair at 35% of
+The bot blends the 24h and 72h fade signals, caps each pair at 45% of
 equity and gross exposure at 140%, rebalances every 6 hours, flattens
 legacy positions outside the target set, and halts flat if equity falls
 1.5% from its peak. Gross is deliberately below the backtest optimum
