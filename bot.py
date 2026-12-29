@@ -34,7 +34,7 @@ SYMBOLS = [p + ".KRAKEN" for p in PAIRS]
 GROSS_CAP = 1.4
 PAIR_CAP = 0.45
 REBALANCE_SEC = 6 * 3600
-POLL_SEC = 900
+POLL_SEC = 300
 STOP_DRAWDOWN = 0.015
 MIN_DELTA_FRAC = 0.01
 
@@ -63,12 +63,18 @@ def api_json(path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]
         },
         method="POST" if payload is not None else "GET",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read() or b"{}")
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "replace")[:300]
-        raise RuntimeError(f"{path} HTTP {exc.code}: {body}") from exc
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read() or b"{}")
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", "replace")[:300]
+            raise RuntimeError(f"{path} HTTP {exc.code}: {body}") from exc
+        except Exception:
+            if attempt == 2 or payload is not None:
+                raise
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"{path} unreachable")
 
 
 def kraken_closes(pair: str) -> list[float]:
