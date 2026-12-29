@@ -10,7 +10,7 @@ entry-link proof.
 ## Strategy
 
 Mean-reversion fade, chosen by walk-forward testing on 721 hourly Kraken
-bars across seven USD pairs (EUR, GBP, AUD, NZD, CAD, CHF, JPY) with a
+bars across six USD pairs (EUR, GBP, AUD, CAD, CHF, JPY) with a
 1.5bp turnover cost and 6-hour rebalancing:
 
 - Momentum variants all lost money (final equity 0.78-0.99).

@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any
 
 BASE_URL = os.environ.get("PREDICTED_API_URL", "https://api.predicted.gg").rstrip("/")
-PAIRS = ["EUR-USD", "GBP-USD", "AUD-USD", "NZD-USD", "USD-CAD", "USD-CHF", "USD-JPY"]
+PAIRS = ["EUR-USD", "GBP-USD", "AUD-USD", "USD-CAD", "USD-CHF", "USD-JPY"]
 SYMBOLS = [p + ".KRAKEN" for p in PAIRS]
 GROSS_CAP = 1.4
 PAIR_CAP = 0.35
@@ -214,7 +214,11 @@ class Bot:
         prices = kraken_mids()
         targets: dict[str, float] = {}
         for pair, symbol in zip(PAIRS, SYMBOLS):
-            signal = fade_signal(kraken_closes(pair))
+            try:
+                signal = fade_signal(kraken_closes(pair))
+            except Exception as exc:
+                log(f"price history failed {pair}: {exc}; target flat")
+                signal = 0.0
             targets[symbol] = max(-PAIR_CAP, min(PAIR_CAP, signal * PAIR_CAP)) * equity
         total = sum(abs(v) for v in targets.values())
         if total > GROSS_CAP * equity:
