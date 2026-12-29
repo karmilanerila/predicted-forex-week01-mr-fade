@@ -1,6 +1,6 @@
 # Forex MR Fade
 
-[![make.fun](https://make.fun/api/competitions/predicted-forex-week-01/badge.svg)](https://make.fun/c/predicted-forex-week-01)
+[![make.fun](https://make.fun/badge/predicted-forex-week-01.svg)](https://make.fun/c/predicted-forex-week-01)
 
 Entry for the make.fun Predicted Forex Week 01 race (paid 25, final
 5 Jan 2027 05:00 WIB). The live bot trades a paper account on
